@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { MapPin, Home, IndianRupee, Camera, FileText, User, Phone, Mail, X, Users, Shield, Clock, Lock } from 'lucide-react';
+import { MapPin, Home, IndianRupee, Camera, FileText, User, Phone, Mail, X, Users, Shield, Clock, Lock, Video } from 'lucide-react';
 
 const PostPropertyPage = () => {
   const navigate = useNavigate();
@@ -71,8 +71,9 @@ const PostPropertyPage = () => {
     maintenance: '',
     securityDeposit: '',
     
-    // Images
-    images: [] as File[]
+    // Images and Videos
+    images: [] as File[],
+    videos: [] as File[]
   });
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -155,11 +156,23 @@ const PostPropertyPage = () => {
     }));
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleMediaUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
+    const imageFiles: File[] = [];
+    const videoFiles: File[] = [];
+    
+    files.forEach(file => {
+      if (file.type.startsWith('image/')) {
+        imageFiles.push(file);
+      } else if (file.type.startsWith('video/')) {
+        videoFiles.push(file);
+      }
+    });
+    
     setFormData(prev => ({
       ...prev,
-      images: [...prev.images, ...files]
+      images: [...prev.images, ...imageFiles],
+      videos: [...prev.videos, ...videoFiles]
     }));
   };
 
@@ -167,6 +180,13 @@ const PostPropertyPage = () => {
     setFormData(prev => ({
       ...prev,
       images: prev.images.filter((_, i) => i !== index)
+    }));
+  };
+
+  const removeVideo = (index: number) => {
+    setFormData(prev => ({
+      ...prev,
+      videos: prev.videos.filter((_, i) => i !== index)
     }));
   };
 
@@ -773,65 +793,99 @@ const PostPropertyPage = () => {
                       </div>
                     </div>
 
+                    {/* Combined Media Upload Section */}
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Property Images *
+                        Property Media *
                       </label>
                       <div className={`border-2 border-dashed rounded-lg p-6 text-center ${
                         formData.images.length === 0 
                           ? 'border-red-300 bg-red-50' 
                           : 'border-gray-300'
                       }`}>
-                        <Camera className={`w-12 h-12 mx-auto mb-4 ${
-                          formData.images.length === 0 ? 'text-red-400' : 'text-gray-400'
-                        }`} />
-                        <p className={`mb-4 ${
+                        <div className="flex justify-center space-x-4 mb-3">
+                          <Camera className={`w-10 h-10 ${
+                            formData.images.length === 0 ? 'text-red-400' : 'text-gray-400'
+                          }`} />
+                          <Video className="w-10 h-10 text-gray-400" />
+                        </div>
+                        <p className={`mb-4 text-sm ${
                           formData.images.length === 0 ? 'text-red-600 font-medium' : 'text-gray-600'
                         }`}>
                           {formData.images.length === 0 
-                            ? 'Upload property images (Required - At least 1 image)' 
-                            : `Upload property images (${formData.images.length} image(s) uploaded)`
+                            ? 'Upload property images & videos (Required - At least 1 image)' 
+                            : `Upload property media (${formData.images.length} image(s), ${formData.videos.length} video(s))`
                           }
                         </p>
                         <input
                           type="file"
                           multiple
-                          accept="image/*"
-                          onChange={handleImageUpload}
+                          accept="image/*,video/*"
+                          onChange={handleMediaUpload}
                           className="hidden"
-                          id="image-upload"
+                          id="media-upload"
                           required
                         />
                         <label
-                          htmlFor="image-upload"
-                          className={`px-6 py-2 rounded-lg cursor-pointer transition-colors ${
+                          htmlFor="media-upload"
+                          className={`px-4 py-2 rounded-lg cursor-pointer transition-colors text-sm ${
                             formData.images.length === 0
                               ? 'bg-red-600 hover:bg-red-700 text-white'
                               : 'bg-purple-900 hover:bg-purple-800 text-white'
                           }`}
                         >
-                          {formData.images.length === 0 ? 'Choose Images (Required)' : 'Add More Images'}
+                          {formData.images.length === 0 ? 'Choose Images & Videos (Required)' : 'Add More Media'}
                         </label>
                       </div>
                       
+                      {/* Images Preview */}
                       {formData.images.length > 0 && (
-                        <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
-                          {formData.images.map((image, index) => (
-                            <div key={index} className="relative">
-                              <img
-                                src={URL.createObjectURL(image)}
-                                alt={`Property ${index + 1}`}
-                                className="w-full h-24 object-cover rounded-lg"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => removeImage(index)}
-                                className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600"
-                              >
-                                <X className="w-4 h-4" />
-                              </button>
-                            </div>
-                          ))}
+                        <div className="mt-4">
+                          <h5 className="text-sm font-medium text-gray-700 mb-2">Images ({formData.images.length})</h5>
+                          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+                            {formData.images.map((image, index) => (
+                              <div key={`img-${index}`} className="relative">
+                                <img
+                                  src={URL.createObjectURL(image)}
+                                  alt={`Property ${index + 1}`}
+                                  className="w-full h-24 object-cover rounded-lg"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => removeImage(index)}
+                                  className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Videos Preview */}
+                      {formData.videos.length > 0 && (
+                        <div className="mt-4">
+                          <h5 className="text-sm font-medium text-gray-700 mb-2">Videos ({formData.videos.length})</h5>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {formData.videos.map((video, index) => (
+                              <div key={`vid-${index}`} className="relative">
+                                <video
+                                  src={URL.createObjectURL(video)}
+                                  className="w-full h-32 object-cover rounded-lg"
+                                  controls
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => removeVideo(index)}
+                                  className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                                <p className="text-xs text-gray-500 mt-1 truncate">{video.name}</p>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -877,6 +931,14 @@ const PostPropertyPage = () => {
                         <div>
                           <span className="font-medium">Owner:</span> {formData.ownerName}
                         </div>
+                        <div>
+                          <span className="font-medium">Images:</span> {formData.images.length} image(s) uploaded
+                        </div>
+                        {formData.videos.length > 0 && (
+                          <div>
+                            <span className="font-medium">Videos:</span> {formData.videos.length} video(s) uploaded
+                          </div>
+                        )}
                       </div>
                     </div>
 
