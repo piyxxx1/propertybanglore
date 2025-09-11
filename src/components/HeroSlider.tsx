@@ -70,17 +70,14 @@ const HeroSlider = () => {
       ))}
 
 
-      {/* Slide indicators */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all ${
-              index === currentSlide ? 'bg-white' : 'bg-white bg-opacity-50'
-            }`}
-          />
-        ))}
+      {/* Rent Button */}
+      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2">
+        <Link
+          to="/properties?type=rent"
+          className="bg-purple-900 text-white px-6 py-3 rounded-lg hover:bg-purple-800 transition-colors font-medium text-sm md:text-base shadow-lg"
+        >
+          Rent Properties
+        </Link>
       </div>
     </div>
   );
