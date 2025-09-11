@@ -1,9 +1,41 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, User } from 'lucide-react';
+import { Menu, X, User, LogOut } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userData, setUserData] = useState<any>(null);
+
+  // Check authentication status
+  useEffect(() => {
+    const checkAuth = () => {
+      const authToken = localStorage.getItem('authToken');
+      const userDataStr = localStorage.getItem('userData');
+      
+      if (authToken && userDataStr) {
+        setIsAuthenticated(true);
+        setUserData(JSON.parse(userDataStr));
+      } else {
+        setIsAuthenticated(false);
+        setUserData(null);
+      }
+    };
+
+    checkAuth();
+    
+    // Listen for storage changes (when user logs in/out in another tab)
+    window.addEventListener('storage', checkAuth);
+    return () => window.removeEventListener('storage', checkAuth);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userData');
+    setIsAuthenticated(false);
+    setUserData(null);
+    setIsMenuOpen(false);
+  };
 
   return (
     <header className="bg-white shadow-lg sticky top-0 z-50">
@@ -50,12 +82,28 @@ const Header = () => {
                 About
               </Link>
               
-              {/* Login/Signup Section */}
+              {/* Authentication Section */}
               <div className="flex items-center space-x-3">
-                <Link to="/login" className="flex items-center space-x-1 text-gray-700 hover:text-purple-900 font-medium transition-colors">
-                  <User className="w-4 h-4" />
-                  <span>Login/Signup</span>
-                </Link>
+                {isAuthenticated ? (
+                  <>
+                    <div className="flex items-center space-x-2 text-gray-700">
+                      <User className="w-4 h-4" />
+                      <span className="text-sm">Hi, {userData?.name || 'User'}</span>
+                    </div>
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center space-x-1 text-gray-700 hover:text-purple-900 font-medium transition-colors"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      <span>Logout</span>
+                    </button>
+                  </>
+                ) : (
+                  <Link to="/login" className="flex items-center space-x-1 text-gray-700 hover:text-purple-900 font-medium transition-colors">
+                    <User className="w-4 h-4" />
+                    <span>Login/Signup</span>
+                  </Link>
+                )}
                 <Link to="/post-property" className="bg-purple-900 text-white px-4 py-2 rounded-lg hover:bg-purple-800 transition-colors text-sm">
                   Post Property Free
                 </Link>
@@ -88,12 +136,28 @@ const Header = () => {
                 About
               </Link>
               
-              {/* Mobile Login/Signup Section */}
+              {/* Mobile Authentication Section */}
               <div className="border-t pt-3 mt-3">
-                <Link to="/login" className="flex items-center space-x-2 text-gray-700 hover:text-purple-900 font-medium">
-                  <User className="w-4 h-4" />
-                  <span>Login/Signup</span>
-                </Link>
+                {isAuthenticated ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-2 text-gray-700">
+                      <User className="w-4 h-4" />
+                      <span>Hi, {userData?.name || 'User'}</span>
+                    </div>
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center space-x-2 text-gray-700 hover:text-purple-900 font-medium"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                ) : (
+                  <Link to="/login" className="flex items-center space-x-2 text-gray-700 hover:text-purple-900 font-medium">
+                    <User className="w-4 h-4" />
+                    <span>Login/Signup</span>
+                  </Link>
+                )}
               </div>
             </div>
           </nav>

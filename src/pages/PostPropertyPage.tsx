@@ -1,9 +1,34 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { MapPin, Home, IndianRupee, Camera, FileText, User, Phone, Mail, X, Users, Shield, Clock } from 'lucide-react';
+import { MapPin, Home, IndianRupee, Camera, FileText, User, Phone, Mail, X, Users, Shield, Clock, Lock } from 'lucide-react';
 
 const PostPropertyPage = () => {
+  const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Check authentication status
+  useEffect(() => {
+    // Check if user is logged in (you can implement your own auth logic here)
+    const checkAuth = () => {
+      // For now, we'll check localStorage for a simple auth token
+      // In a real app, you'd check with your backend
+      const authToken = localStorage.getItem('authToken');
+      const userData = localStorage.getItem('userData');
+      
+      if (authToken && userData) {
+        setIsAuthenticated(true);
+      } else {
+        setIsAuthenticated(false);
+      }
+      setIsLoading(false);
+    };
+
+    checkAuth();
+  }, []);
+
   const [formData, setFormData] = useState({
     // Property Details
     propertyType: '',
@@ -215,6 +240,67 @@ const PostPropertyPage = () => {
         return [];
     }
   };
+
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-900 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show login prompt if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen">
+        <Header />
+        <main className="py-12 md:py-20">
+          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white rounded-lg shadow-lg border border-gray-200 p-8 text-center">
+              <div className="mb-6">
+                <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-purple-100 mb-4">
+                  <Lock className="h-8 w-8 text-purple-900" />
+                </div>
+                <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+                  Login Required
+                </h1>
+                <p className="text-gray-600 mb-6">
+                  You need to be logged in to post a property. Please sign in or create an account to continue.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <button
+                  onClick={() => navigate('/login')}
+                  className="w-full bg-purple-900 text-white py-3 px-6 rounded-lg hover:bg-purple-800 transition-colors font-medium text-sm md:text-base"
+                >
+                  Login / Sign Up
+                </button>
+                
+                <button
+                  onClick={() => navigate('/')}
+                  className="w-full bg-gray-100 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-200 transition-colors font-medium text-sm md:text-base"
+                >
+                  Back to Home
+                </button>
+              </div>
+              
+              <div className="mt-8 pt-6 border-t border-gray-200">
+                <p className="text-sm text-gray-500">
+                  Don't have an account? Sign up is quick and easy!
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -458,46 +544,46 @@ const PostPropertyPage = () => {
                       </div>
 
                       {formData.propertyType !== 'commercial' && formData.propertyType !== 'plot' && (
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Bedrooms
-                          </label>
-                          <select
-                            name="bedrooms"
-                            value={formData.bedrooms}
-                            onChange={handleInputChange}
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Bedrooms
+                        </label>
+                        <select
+                          name="bedrooms"
+                          value={formData.bedrooms}
+                          onChange={handleInputChange}
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                          >
-                            <option value="">Select</option>
-                            <option value="0">0</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5+">5+</option>
-                          </select>
-                        </div>
+                        >
+                          <option value="">Select</option>
+                          <option value="0">0</option>
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                          <option value="5+">5+</option>
+                        </select>
+                      </div>
                       )}
 
                       {formData.propertyType !== 'plot' && (
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Bathrooms
-                          </label>
-                          <select
-                            name="bathrooms"
-                            value={formData.bathrooms}
-                            onChange={handleInputChange}
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Bathrooms
+                        </label>
+                        <select
+                          name="bathrooms"
+                          value={formData.bathrooms}
+                          onChange={handleInputChange}
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                          >
-                            <option value="">Select</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5+">5+</option>
-                          </select>
-                        </div>
+                        >
+                          <option value="">Select</option>
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                          <option value="5+">5+</option>
+                        </select>
+                      </div>
                       )}
                     </div>
                   </div>
