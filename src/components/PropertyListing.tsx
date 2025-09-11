@@ -183,21 +183,21 @@ const PropertyListing = () => {
   };
 
   return (
-    <section id="properties" className="py-16 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">
+    <section id="properties" className="py-6 md:py-8 bg-gray-50">
+      <div className="w-full px-4">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-3 md:mb-4">
             Featured Properties
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+          <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto mb-6 md:mb-8 px-4">
             Discover premium properties in Bangalore's most sought-after locations
           </p>
           
           {/* Type Toggle Buttons */}
-          <div className="flex justify-center space-x-4 mb-8">
+          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-16 md:mb-8 px-4">
             <button
               onClick={() => setCurrentType('buy')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+              className={`px-4 md:px-6 py-2.5 md:py-3 rounded-lg font-semibold transition-colors text-sm md:text-base ${
                 currentType === 'buy'
                   ? 'bg-purple-900 text-white'
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -207,7 +207,7 @@ const PropertyListing = () => {
             </button>
             <button
               onClick={() => setCurrentType('rent')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+              className={`px-4 md:px-6 py-2.5 md:py-3 rounded-lg font-semibold transition-colors text-sm md:text-base ${
                 currentType === 'rent'
                   ? 'bg-purple-900 text-white'
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -218,16 +218,18 @@ const PropertyListing = () => {
           </div>
         </div>
 
-        <PropertyFilters onFilterChange={handleFilterChange} currentType={currentType} />
+        <div className="relative z-10">
+          <PropertyFilters onFilterChange={handleFilterChange} currentType={currentType} />
+        </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-6 md:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {currentProperties.map((property) => (
             <PropertyCard key={property.id} property={property} />
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <button className="bg-purple-900 hover:bg-purple-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+        <div className="text-center mt-8 md:mt-12">
+          <button className="bg-purple-900 hover:bg-purple-800 text-white px-6 md:px-8 py-2.5 md:py-3 rounded-lg font-semibold transition-colors text-sm md:text-base">
             View All Properties
           </button>
         </div>

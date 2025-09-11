@@ -323,7 +323,7 @@ const PropertyDetailsPage = () => {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="sticky top-8 space-y-6">
+              <div className="space-y-6">
                 {/* Contact Card */}
                 <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
                   <h3 className="text-xl font-bold text-gray-800 mb-4">Contact Owner</h3>
@@ -354,24 +354,6 @@ const PropertyDetailsPage = () => {
                   </div>
                 </div>
 
-                {/* Property Stats */}
-                <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">Property Stats</h3>
-                  <div className="space-y-4">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Views:</span>
-                      <span className="font-semibold">{property.views.toLocaleString()}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Likes:</span>
-                      <span className="font-semibold">{property.likes}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Posted:</span>
-                      <span className="font-semibold">{new Date(property.postedDate).toLocaleDateString()}</span>
-                    </div>
-                  </div>
-                </div>
 
                 {/* Back to Properties */}
                 <Link

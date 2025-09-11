@@ -56,7 +56,8 @@ const PostPropertyPage = () => {
   const propertyTypes = [
     { value: 'residential', label: 'Residential' },
     { value: 'commercial', label: 'Commercial' },
-    { value: 'plot', label: 'Plot/Land' }
+    { value: 'plot', label: 'Plot/Land' },
+    { value: 'pg', label: 'PG (Paying Guest)' }
   ];
 
   const residentialSubTypes = [
@@ -83,6 +84,15 @@ const PostPropertyPage = () => {
     'Industrial Plot',
     'Agricultural Land',
     'Farm House'
+  ];
+
+  const pgSubTypes = [
+    'Boys PG',
+    'Girls PG',
+    'Co-ed PG',
+    'Family PG',
+    'Working Professional PG',
+    'Student PG'
   ];
 
   const amenitiesList = [
@@ -148,8 +158,39 @@ const PostPropertyPage = () => {
     alert('Property submitted successfully!');
   };
 
+  const validateCurrentStep = () => {
+    switch (currentStep) {
+      case 1: // Property Details
+        const requiredFields = ['propertyType', 'propertySubType', 'title', 'description', 'price', 'area'];
+        const missingFields = requiredFields.filter(field => !formData[field as keyof typeof formData]);
+        
+        if (missingFields.length > 0) {
+          alert(`Please fill in all required fields: ${missingFields.join(', ')}`);
+          return false;
+        }
+        return true;
+      
+      case 2: // Location & Amenities
+        if (!formData.address || !formData.locality) {
+          alert('Please fill in the required location fields: Address and Locality');
+          return false;
+        }
+        return true;
+      
+      case 3: // Owner Details
+        if (!formData.ownerName || !formData.ownerPhone || !formData.ownerEmail) {
+          alert('Please fill in all required owner details: Name, Phone, and Email');
+          return false;
+        }
+        return true;
+      
+      default:
+        return true;
+    }
+  };
+
   const nextStep = () => {
-    if (currentStep < totalSteps) {
+    if (validateCurrentStep() && currentStep < totalSteps) {
       setCurrentStep(currentStep + 1);
     }
   };
@@ -168,6 +209,8 @@ const PostPropertyPage = () => {
         return commercialSubTypes;
       case 'plot':
         return plotSubTypes;
+      case 'pg':
+        return pgSubTypes;
       default:
         return [];
     }
@@ -386,7 +429,7 @@ const PostPropertyPage = () => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
                           Area *
@@ -414,44 +457,48 @@ const PostPropertyPage = () => {
                         </div>
                       </div>
 
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Bedrooms
-                        </label>
-                        <select
-                          name="bedrooms"
-                          value={formData.bedrooms}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                        >
-                          <option value="">Select</option>
-                          <option value="0">0</option>
-                          <option value="1">1</option>
-                          <option value="2">2</option>
-                          <option value="3">3</option>
-                          <option value="4">4</option>
-                          <option value="5+">5+</option>
-                        </select>
-                      </div>
+                      {formData.propertyType !== 'commercial' && formData.propertyType !== 'plot' && (
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Bedrooms
+                          </label>
+                          <select
+                            name="bedrooms"
+                            value={formData.bedrooms}
+                            onChange={handleInputChange}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                          >
+                            <option value="">Select</option>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5+">5+</option>
+                          </select>
+                        </div>
+                      )}
 
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Bathrooms
-                        </label>
-                        <select
-                          name="bathrooms"
-                          value={formData.bathrooms}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                        >
-                          <option value="">Select</option>
-                          <option value="1">1</option>
-                          <option value="2">2</option>
-                          <option value="3">3</option>
-                          <option value="4">4</option>
-                          <option value="5+">5+</option>
-                        </select>
-                      </div>
+                      {formData.propertyType !== 'plot' && (
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Bathrooms
+                          </label>
+                          <select
+                            name="bathrooms"
+                            value={formData.bathrooms}
+                            onChange={handleInputChange}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                          >
+                            <option value="">Select</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5+">5+</option>
+                          </select>
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}
@@ -510,12 +557,11 @@ const PostPropertyPage = () => {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Pincode *
+                          Pincode
                         </label>
                         <input
                           type="text"
                           name="pincode"
-                          required
                           value={formData.pincode}
                           onChange={handleInputChange}
                           placeholder="e.g., 560066"

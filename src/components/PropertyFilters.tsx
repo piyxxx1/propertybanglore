@@ -17,8 +17,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
     bathrooms: '',
     furnishing: '',
     areaRange: '',
-    parking: '',
-    age: ''
+    parking: ''
   });
   const [locationSearchTerm, setLocationSearchTerm] = useState('');
   const [showLocationDropdown, setShowLocationDropdown] = useState(false);
@@ -43,7 +42,13 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
     'Shop/Showroom',
     'Warehouse/Godown',
     'Residential Plot',
-    'Commercial Plot'
+    'Commercial Plot',
+    'Boys PG',
+    'Girls PG',
+    'Co-ed PG',
+    'Family PG',
+    'Working Professional PG',
+    'Student PG'
   ];
 
   const bedroomOptions = [
@@ -88,14 +93,6 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
     '3+ Parking'
   ];
 
-  const ageOptions = [
-    'Any Age',
-    'Under Construction',
-    '0-1 years',
-    '1-5 years',
-    '5-10 years',
-    '10+ years'
-  ];
 
   const buyPriceRanges = [
     'All Prices',
@@ -167,20 +164,20 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
   };
 
   return (
-    <div className="bg-white shadow-lg rounded-lg p-6 -mt-16 relative z-10 mx-4 md:mx-8">
+    <div className="bg-white shadow-lg rounded-lg p-4 md:p-6 -mt-4 md:-mt-8 relative z-10 mx-2 md:mx-8">
       <div className="flex items-center mb-4">
         <Filter className="w-5 h-5 text-purple-900 mr-2" />
-        <h3 className="text-lg font-semibold text-gray-800">Find Your Dream Property</h3>
+        <h3 className="text-base md:text-lg font-semibold text-gray-800">Find Your Dream Property</h3>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
         {/* Search Input */}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <input
             type="text"
             placeholder="Search properties..."
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm md:text-base"
             value={filters.searchTerm}
             onChange={(e) => handleFilterChange('searchTerm', e.target.value)}
           />
@@ -193,7 +190,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
             ref={locationInputRef}
             type="text"
             placeholder="Search locations..."
-            className="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full pl-10 pr-10 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm md:text-base"
             defaultValue={locationSearchTerm}
             onChange={handleLocationSearchChange}
             onFocus={() => setShowLocationDropdown(true)}
@@ -237,7 +234,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
         <div className="relative">
           <Home className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
             value={filters.propertyType}
             onChange={(e) => handleFilterChange('propertyType', e.target.value)}
           >
@@ -253,7 +250,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
         <div className="relative">
           <IndianRupee className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
             value={filters.priceRange}
             onChange={(e) => handleFilterChange('priceRange', e.target.value)}
           >
@@ -269,7 +266,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
         <div className="relative">
           <Bed className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
             value={filters.bedrooms}
             onChange={(e) => handleFilterChange('bedrooms', e.target.value)}
           >
@@ -285,7 +282,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
         <div className="relative">
           <Bath className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
             value={filters.bathrooms}
             onChange={(e) => handleFilterChange('bathrooms', e.target.value)}
           >
@@ -301,7 +298,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
         <div className="relative">
           <Home className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
             value={filters.furnishing}
             onChange={(e) => handleFilterChange('furnishing', e.target.value)}
           >
@@ -317,7 +314,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
         <div className="relative">
           <Square className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
             value={filters.areaRange}
             onChange={(e) => handleFilterChange('areaRange', e.target.value)}
           >
@@ -333,7 +330,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
         <div className="relative">
           <Car className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
             value={filters.parking}
             onChange={(e) => handleFilterChange('parking', e.target.value)}
           >
@@ -345,24 +342,9 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
           </select>
         </div>
 
-        {/* Age Filter */}
-        <div className="relative">
-          <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-          <select
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white"
-            value={filters.age}
-            onChange={(e) => handleFilterChange('age', e.target.value)}
-          >
-            {ageOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
 
         {/* Search Button */}
-        <button className="bg-purple-900 hover:bg-purple-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 col-span-full md:col-span-1">
+        <button className="bg-purple-900 hover:bg-purple-800 text-white px-4 md:px-6 py-2.5 md:py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 col-span-full sm:col-span-2 lg:col-span-1 text-sm md:text-base">
           <Search className="w-4 h-4" />
           <span>Search</span>
         </button>

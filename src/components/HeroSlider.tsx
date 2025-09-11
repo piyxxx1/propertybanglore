@@ -45,7 +45,7 @@ const HeroSlider = () => {
   };
 
   return (
-    <div className="relative h-[600px] overflow-hidden">
+    <div className="relative h-[400px] md:h-[600px] overflow-hidden">
       {slides.map((slide, index) => (
         <div
           key={slide.id}
@@ -60,23 +60,23 @@ const HeroSlider = () => {
           >
             <div className="absolute inset-0 bg-black bg-opacity-40"></div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center text-white max-w-4xl px-4">
-                <h1 className="text-5xl md:text-6xl font-bold mb-4 leading-tight">
+              <div className="text-center text-white max-w-2xl px-4 mx-auto">
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-4 leading-tight">
                   {slide.title}
                 </h1>
-                <p className="text-2xl md:text-3xl mb-4 text-yellow-400 font-semibold">
+                <p className="text-lg md:text-2xl lg:text-3xl mb-3 md:mb-4 text-yellow-400 font-semibold">
                   {slide.subtitle}
                 </p>
-                <p className="text-xl md:text-2xl mb-8 opacity-90">
+                <p className="text-base md:text-xl lg:text-2xl mb-6 md:mb-8 opacity-90 max-w-xl mx-auto">
                   {slide.description}
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link to="/properties" className="bg-purple-900 hover:bg-purple-800 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center space-x-2">
-                    <Home className="w-5 h-5" />
+                <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center">
+                  <Link to="/properties" className="bg-purple-900 hover:bg-purple-800 text-white px-2 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center space-x-1 w-fit">
+                    <Home className="w-4 h-4" />
                     <span>View Properties</span>
                   </Link>
-                  <Link to="/properties?type=rent" className="bg-transparent border-2 border-white hover:bg-white hover:text-purple-900 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center space-x-2">
-                    <Home className="w-5 h-5" />
+                  <Link to="/properties?type=rent" className="bg-transparent border-2 border-white hover:bg-white hover:text-purple-900 text-white px-2 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center space-x-1 w-fit">
+                    <Home className="w-4 h-4" />
                     <span>Rent Properties</span>
                   </Link>
                 </div>

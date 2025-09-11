@@ -40,7 +40,7 @@ ${property.propertyType === 'rent' ? '🏠 Property Type: For Rent' : '🏠 Prop
 Please provide more details about this property.`;
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.link/g7cmec?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.link/82xu5w?text=${encodedMessage}`;
     
     window.open(whatsappUrl, '_blank');
   };
@@ -108,7 +108,7 @@ View more details: ${window.location.origin}/property/${property.id}`;
   };
 
   return (
-    <div className="block">
+    <Link to={`/property/${property.id}`} className="block">
       <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 group cursor-pointer">
       <div className="relative">
         <img
@@ -123,7 +123,10 @@ View more details: ${window.location.origin}/property/${property.id}`;
             </span>
           </div>
         )}
-        <button className="absolute top-4 right-4 bg-white bg-opacity-80 hover:bg-opacity-100 p-2 rounded-full transition-all">
+        <button 
+          onClick={(e) => e.preventDefault()}
+          className="absolute top-4 right-4 bg-white bg-opacity-80 hover:bg-opacity-100 p-2 rounded-full transition-all"
+        >
           <Heart className="w-4 h-4 text-gray-600 hover:text-red-500" />
         </button>
       </div>
@@ -165,9 +168,13 @@ View more details: ${window.location.origin}/property/${property.id}`;
             <span className="text-2xl font-bold text-black">{property.price}</span>
           </div>
           <div className="flex space-x-2">
-            <Link to={`/property/${property.id}`} className="bg-purple-100 hover:bg-purple-200 text-purple-900 p-2 rounded-lg transition-colors" title="View Details">
+            <button 
+              onClick={(e) => e.preventDefault()}
+              className="bg-purple-100 hover:bg-purple-200 text-purple-900 p-2 rounded-lg transition-colors" 
+              title="View Details"
+            >
               <Eye className="w-4 h-4" />
-            </Link>
+            </button>
             <button 
               onClick={handleShareClick}
               className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-lg transition-colors"
@@ -193,7 +200,7 @@ View more details: ${window.location.origin}/property/${property.id}`;
         </div>
       </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
