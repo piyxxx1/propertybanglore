@@ -4,9 +4,10 @@ import PropertyFilters from './PropertyFilters';
 
 const PropertyListing = () => {
   const [filteredProperties, setFilteredProperties] = useState([]);
+  const [currentType, setCurrentType] = useState<'buy' | 'rent'>('buy');
 
-  // Sample property data
-  const properties = [
+  // Sample property data - Buy properties
+  const buyProperties = [
     {
       id: 1,
       title: 'Luxury 3 BHK Apartment in Whitefield',
@@ -83,6 +84,99 @@ const PropertyListing = () => {
     }
   ];
 
+  // Rent properties data
+  const rentProperties = [
+    {
+      id: 101,
+      title: 'Furnished 2 BHK Apartment for Rent',
+      location: 'Whitefield, Bangalore',
+      price: '₹25,000/month',
+      image: 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
+      bedrooms: 2,
+      bathrooms: 2,
+      area: '1200 sq ft',
+      type: 'Apartment',
+      status: 'approved' as const,
+      featured: true,
+      propertyType: 'rent'
+    },
+    {
+      id: 102,
+      title: 'Spacious 3 BHK Villa for Rent',
+      location: 'Sarjapur, Bangalore',
+      price: '₹45,000/month',
+      image: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=800',
+      bedrooms: 3,
+      bathrooms: 3,
+      area: '1800 sq ft',
+      type: 'Villa',
+      status: 'approved' as const,
+      propertyType: 'rent'
+    },
+    {
+      id: 103,
+      title: 'Modern 1 BHK in HSR Layout',
+      location: 'HSR Layout, Bangalore',
+      price: '₹18,000/month',
+      image: 'https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=800',
+      bedrooms: 1,
+      bathrooms: 1,
+      area: '800 sq ft',
+      type: 'Apartment',
+      status: 'approved' as const,
+      propertyType: 'rent'
+    },
+    {
+      id: 104,
+      title: 'Office Space for Rent in Electronic City',
+      location: 'Electronic City, Bangalore',
+      price: '₹35,000/month',
+      image: 'https://images.pexels.com/photos/2462015/pexels-photo-2462015.jpeg?auto=compress&cs=tinysrgb&w=800',
+      bedrooms: 0,
+      bathrooms: 2,
+      area: '1000 sq ft',
+      type: 'Commercial',
+      status: 'approved' as const,
+      propertyType: 'rent'
+    },
+    {
+      id: 105,
+      title: 'Luxury 4 BHK Penthouse for Rent',
+      location: 'Koramangala, Bangalore',
+      price: '₹80,000/month',
+      image: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800',
+      bedrooms: 4,
+      bathrooms: 4,
+      area: '2500 sq ft',
+      type: 'Apartment',
+      status: 'approved' as const,
+      featured: true,
+      propertyType: 'rent'
+    },
+    {
+      id: 106,
+      title: 'Furnished 2 BHK in Indiranagar',
+      location: 'Indiranagar, Bangalore',
+      price: '₹32,000/month',
+      image: 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
+      bedrooms: 2,
+      bathrooms: 2,
+      area: '1100 sq ft',
+      type: 'Apartment',
+      status: 'approved' as const,
+      propertyType: 'rent'
+    }
+  ];
+
+  // Add propertyType to buy properties
+  const buyPropertiesWithType = buyProperties.map(property => ({
+    ...property,
+    propertyType: 'buy'
+  }));
+
+  // Get current properties based on type
+  const currentProperties = currentType === 'rent' ? rentProperties : buyPropertiesWithType;
+
   const handleFilterChange = (filters: any) => {
     // Filter logic would go here
     console.log('Filters changed:', filters);
@@ -95,21 +189,45 @@ const PropertyListing = () => {
           <h2 className="text-4xl font-bold text-gray-800 mb-4">
             Featured Properties
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
             Discover premium properties in Bangalore's most sought-after locations
           </p>
+          
+          {/* Type Toggle Buttons */}
+          <div className="flex justify-center space-x-4 mb-8">
+            <button
+              onClick={() => setCurrentType('buy')}
+              className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+                currentType === 'buy'
+                  ? 'bg-purple-900 text-white'
+                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              }`}
+            >
+              Properties for Sale
+            </button>
+            <button
+              onClick={() => setCurrentType('rent')}
+              className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+                currentType === 'rent'
+                  ? 'bg-purple-900 text-white'
+                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              }`}
+            >
+              Properties for Rent
+            </button>
+          </div>
         </div>
 
-        <PropertyFilters onFilterChange={handleFilterChange} />
+        <PropertyFilters onFilterChange={handleFilterChange} currentType={currentType} />
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {properties.map((property) => (
+          {currentProperties.map((property) => (
             <PropertyCard key={property.id} property={property} />
           ))}
         </div>
 
         <div className="text-center mt-12">
-          <button className="bg-blue-900 hover:bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+          <button className="bg-purple-900 hover:bg-purple-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
             View All Properties
           </button>
         </div>

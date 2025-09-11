@@ -14,7 +14,7 @@ const PropertyDetailsPage = () => {
       <div className="container mx-auto px-4 py-16 text-center">
         <h1 className="text-4xl font-bold text-gray-800 mb-4">Property Details Page</h1>
         <p className="text-xl text-gray-600 mb-8">ID: {id || 'No ID'}</p>
-        <Link to="/properties" className="bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors">
+        <Link to="/properties" className="bg-purple-900 text-white px-6 py-3 rounded-lg hover:bg-purple-800 transition-colors">
           Back to Properties
         </Link>
       </div>

@@ -178,9 +178,9 @@ const PostPropertyPage = () => {
       <Header />
       <main>
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-12 md:py-20">
+        <section className="bg-gradient-to-r from-purple-900 to-purple-700 text-white py-12 md:py-20">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">Post Your Property</h1>
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">Post Your Property Free</h1>
             <p className="text-lg md:text-xl max-w-3xl mx-auto px-4">
               List your property with us and reach thousands of potential buyers and tenants. 
               Our platform makes it easy to showcase your property to the right audience.
@@ -188,32 +188,32 @@ const PostPropertyPage = () => {
           </div>
         </section>
 
-        {/* Post Property Form */}
+        {/* Post Property Free Form */}
         <section className="py-8 md:py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             {/* Progress Steps */}
             <div className="flex justify-center mb-8 md:mb-12">
               <div className="flex items-center space-x-2 md:space-x-4">
                 <div className={`flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full text-white font-semibold text-sm md:text-base ${
-                  currentStep >= 1 ? 'bg-blue-900' : 'bg-gray-300'
+                  currentStep >= 1 ? 'bg-purple-900' : 'bg-gray-300'
                 }`}>
                   1
                 </div>
-                <div className={`w-8 md:w-16 h-1 ${currentStep >= 2 ? 'bg-blue-900' : 'bg-gray-300'}`}></div>
+                <div className={`w-8 md:w-16 h-1 ${currentStep >= 2 ? 'bg-purple-900' : 'bg-gray-300'}`}></div>
                 <div className={`flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full text-white font-semibold text-sm md:text-base ${
-                  currentStep >= 2 ? 'bg-blue-900' : 'bg-gray-300'
+                  currentStep >= 2 ? 'bg-purple-900' : 'bg-gray-300'
                 }`}>
                   2
                 </div>
-                <div className={`w-8 md:w-16 h-1 ${currentStep >= 3 ? 'bg-blue-900' : 'bg-gray-300'}`}></div>
+                <div className={`w-8 md:w-16 h-1 ${currentStep >= 3 ? 'bg-purple-900' : 'bg-gray-300'}`}></div>
                 <div className={`flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full text-white font-semibold text-sm md:text-base ${
-                  currentStep >= 3 ? 'bg-blue-900' : 'bg-gray-300'
+                  currentStep >= 3 ? 'bg-purple-900' : 'bg-gray-300'
                 }`}>
                   3
                 </div>
-                <div className={`w-8 md:w-16 h-1 ${currentStep >= 4 ? 'bg-blue-900' : 'bg-gray-300'}`}></div>
+                <div className={`w-8 md:w-16 h-1 ${currentStep >= 4 ? 'bg-purple-900' : 'bg-gray-300'}`}></div>
                 <div className={`flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full text-white font-semibold text-sm md:text-base ${
-                  currentStep >= 4 ? 'bg-blue-900' : 'bg-gray-300'
+                  currentStep >= 4 ? 'bg-purple-900' : 'bg-gray-300'
                 }`}>
                   4
                 </div>
@@ -238,7 +238,7 @@ const PostPropertyPage = () => {
                 {currentStep === 1 && (
                   <div className="space-y-4 md:space-y-6">
                     <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6 flex items-center">
-                      <Home className="w-5 h-5 md:w-6 md:h-6 mr-2 text-blue-900" />
+                      <Home className="w-5 h-5 md:w-6 md:h-6 mr-2 text-purple-900" />
                       Property Details
                     </h3>
 
@@ -252,7 +252,7 @@ const PostPropertyPage = () => {
                           required
                           value={formData.propertyType}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         >
                           <option value="">Select Property Type</option>
                           {propertyTypes.map((type) => (
@@ -272,7 +272,7 @@ const PostPropertyPage = () => {
                           required
                           value={formData.propertySubType}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         >
                           <option value="">Select Sub Type</option>
                           {getSubTypes().map((subType) => (
@@ -295,7 +295,7 @@ const PostPropertyPage = () => {
                         value={formData.title}
                         onChange={handleInputChange}
                         placeholder="e.g., Spacious 3 BHK Apartment in Whitefield"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       />
                     </div>
 
@@ -310,7 +310,7 @@ const PostPropertyPage = () => {
                         value={formData.description}
                         onChange={handleInputChange}
                         placeholder="Describe your property in detail..."
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       />
                     </div>
 
@@ -328,7 +328,7 @@ const PostPropertyPage = () => {
                             value={formData.price}
                             onChange={handleInputChange}
                             placeholder="Enter price"
-                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                           />
                         </div>
                       </div>
@@ -341,12 +341,48 @@ const PostPropertyPage = () => {
                           name="priceType"
                           value={formData.priceType}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         >
                           <option value="total">Total Price</option>
                           <option value="per_sqft">Per Sq Ft</option>
                           <option value="monthly_rent">Monthly Rent</option>
                         </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Security Deposit
+                        </label>
+                        <div className="relative">
+                          <IndianRupee className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                          <input
+                            type="number"
+                            name="securityDeposit"
+                            value={formData.securityDeposit}
+                            onChange={handleInputChange}
+                            placeholder="Enter security deposit amount"
+                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Maintenance Charges
+                        </label>
+                        <div className="relative">
+                          <IndianRupee className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                          <input
+                            type="number"
+                            name="maintenance"
+                            value={formData.maintenance}
+                            onChange={handleInputChange}
+                            placeholder="Enter maintenance charges"
+                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                          />
+                        </div>
                       </div>
                     </div>
 
@@ -363,13 +399,13 @@ const PostPropertyPage = () => {
                             value={formData.area}
                             onChange={handleInputChange}
                             placeholder="Enter area"
-                            className="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                           />
                           <select
                             name="areaUnit"
                             value={formData.areaUnit}
                             onChange={handleInputChange}
-                            className="px-4 py-3 border border-l-0 border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="px-4 py-3 border border-l-0 border-gray-300 rounded-r-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                           >
                             <option value="sqft">Sq Ft</option>
                             <option value="sqm">Sq M</option>
@@ -386,7 +422,7 @@ const PostPropertyPage = () => {
                           name="bedrooms"
                           value={formData.bedrooms}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         >
                           <option value="">Select</option>
                           <option value="0">0</option>
@@ -406,7 +442,7 @@ const PostPropertyPage = () => {
                           name="bathrooms"
                           value={formData.bathrooms}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         >
                           <option value="">Select</option>
                           <option value="1">1</option>
@@ -424,7 +460,7 @@ const PostPropertyPage = () => {
                 {currentStep === 2 && (
                   <div className="space-y-4 md:space-y-6">
                     <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6 flex items-center">
-                      <MapPin className="w-5 h-5 md:w-6 md:h-6 mr-2 text-blue-900" />
+                      <MapPin className="w-5 h-5 md:w-6 md:h-6 mr-2 text-purple-900" />
                       Location & Amenities
                     </h3>
 
@@ -439,7 +475,7 @@ const PostPropertyPage = () => {
                         value={formData.address}
                         onChange={handleInputChange}
                         placeholder="Enter complete address"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       />
                     </div>
 
@@ -455,7 +491,7 @@ const PostPropertyPage = () => {
                           value={formData.locality}
                           onChange={handleInputChange}
                           placeholder="e.g., Whitefield"
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         />
                       </div>
 
@@ -468,7 +504,7 @@ const PostPropertyPage = () => {
                           name="city"
                           value={formData.city}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         />
                       </div>
 
@@ -483,7 +519,7 @@ const PostPropertyPage = () => {
                           value={formData.pincode}
                           onChange={handleInputChange}
                           placeholder="e.g., 560066"
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         />
                       </div>
                     </div>
@@ -498,7 +534,7 @@ const PostPropertyPage = () => {
                         value={formData.landmark}
                         onChange={handleInputChange}
                         placeholder="e.g., Near ITPL"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       />
                     </div>
 
@@ -513,7 +549,7 @@ const PostPropertyPage = () => {
                               type="checkbox"
                               checked={formData.amenities.includes(amenity)}
                               onChange={() => handleAmenityToggle(amenity)}
-                              className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                              className="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
                             />
                             <span className="text-sm text-gray-700">{amenity}</span>
                           </label>
@@ -527,7 +563,7 @@ const PostPropertyPage = () => {
                 {currentStep === 3 && (
                   <div className="space-y-4 md:space-y-6">
                     <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6 flex items-center">
-                      <User className="w-5 h-5 md:w-6 md:h-6 mr-2 text-blue-900" />
+                      <User className="w-5 h-5 md:w-6 md:h-6 mr-2 text-purple-900" />
                       Owner Information
                     </h3>
 
@@ -545,7 +581,7 @@ const PostPropertyPage = () => {
                             value={formData.ownerName}
                             onChange={handleInputChange}
                             placeholder="Enter owner name"
-                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                           />
                         </div>
                       </div>
@@ -562,7 +598,7 @@ const PostPropertyPage = () => {
                             required
                             value={formData.ownerPhone}
                             onChange={handleInputChange}
-                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                             placeholder="+91 89510 09430"
                           />
                         </div>
@@ -583,7 +619,7 @@ const PostPropertyPage = () => {
                             value={formData.ownerEmail}
                             onChange={handleInputChange}
                             placeholder="Enter email address"
-                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                           />
                         </div>
                       </div>
@@ -596,7 +632,7 @@ const PostPropertyPage = () => {
                           name="ownerType"
                           value={formData.ownerType}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         >
                           <option value="owner">Owner</option>
                           <option value="agent">Agent</option>
@@ -639,7 +675,7 @@ const PostPropertyPage = () => {
                           className={`px-6 py-2 rounded-lg cursor-pointer transition-colors ${
                             formData.images.length === 0
                               ? 'bg-red-600 hover:bg-red-700 text-white'
-                              : 'bg-blue-900 hover:bg-blue-800 text-white'
+                              : 'bg-purple-900 hover:bg-purple-800 text-white'
                           }`}
                         >
                           {formData.images.length === 0 ? 'Choose Images (Required)' : 'Add More Images'}
@@ -674,7 +710,7 @@ const PostPropertyPage = () => {
                 {currentStep === 4 && (
                   <div className="space-y-4 md:space-y-6">
                     <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6 flex items-center">
-                      <FileText className="w-5 h-5 md:w-6 md:h-6 mr-2 text-blue-900" />
+                      <FileText className="w-5 h-5 md:w-6 md:h-6 mr-2 text-purple-900" />
                       Review & Submit
                     </h3>
 
@@ -693,6 +729,16 @@ const PostPropertyPage = () => {
                         <div>
                           <span className="font-medium">Area:</span> {formData.area} {formData.areaUnit}
                         </div>
+                        {formData.securityDeposit && (
+                          <div>
+                            <span className="font-medium">Security Deposit:</span> ₹{formData.securityDeposit}
+                          </div>
+                        )}
+                        {formData.maintenance && (
+                          <div>
+                            <span className="font-medium">Maintenance:</span> ₹{formData.maintenance}
+                          </div>
+                        )}
                         <div>
                           <span className="font-medium">Location:</span> {formData.locality}, {formData.city}
                         </div>
@@ -702,8 +748,8 @@ const PostPropertyPage = () => {
                       </div>
                     </div>
 
-                    <div className="bg-blue-50 p-4 rounded-lg">
-                      <p className="text-blue-800 text-sm">
+                    <div className="bg-purple-50 p-4 rounded-lg">
+                      <p className="text-purple-800 text-sm">
                         <strong>Note:</strong> Your property will be reviewed by our team before being published. 
                         You will receive a confirmation email once it's approved.
                       </p>
@@ -730,7 +776,7 @@ const PostPropertyPage = () => {
                     <button
                       type="button"
                       onClick={nextStep}
-                      className="bg-blue-900 hover:bg-blue-800 text-white px-4 md:px-6 py-3 rounded-lg font-semibold transition-colors text-sm md:text-base"
+                      className="bg-purple-900 hover:bg-purple-800 text-white px-4 md:px-6 py-3 rounded-lg font-semibold transition-colors text-sm md:text-base"
                     >
                       Next
                     </button>
@@ -762,8 +808,8 @@ const PostPropertyPage = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
               <div className="text-center p-6">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Users className="w-8 h-8 text-blue-900" />
+                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-8 h-8 text-purple-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-800 mb-3">Wide Reach</h3>
                 <p className="text-gray-600">
@@ -772,8 +818,8 @@ const PostPropertyPage = () => {
               </div>
 
               <div className="text-center p-6">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Shield className="w-8 h-8 text-blue-900" />
+                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="w-8 h-8 text-purple-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-800 mb-3">Verified Listings</h3>
                 <p className="text-gray-600">
@@ -782,8 +828,8 @@ const PostPropertyPage = () => {
               </div>
 
               <div className="text-center p-6">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Clock className="w-8 h-8 text-blue-900" />
+                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Clock className="w-8 h-8 text-purple-900" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-800 mb-3">Quick Listing</h3>
                 <p className="text-gray-600">

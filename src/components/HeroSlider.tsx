@@ -71,14 +71,14 @@ const HeroSlider = () => {
                   {slide.description}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link to="/properties" className="bg-blue-900 hover:bg-blue-800 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center space-x-2">
+                  <Link to="/properties" className="bg-purple-900 hover:bg-purple-800 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center space-x-2">
                     <Home className="w-5 h-5" />
                     <span>View Properties</span>
                   </Link>
-                  <a href="#properties" className="bg-transparent border-2 border-white hover:bg-white hover:text-blue-900 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center space-x-2">
-                    <MapPin className="w-5 h-5" />
-                    <span>Explore Locations</span>
-                  </a>
+                  <Link to="/properties?type=rent" className="bg-transparent border-2 border-white hover:bg-white hover:text-purple-900 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center space-x-2">
+                    <Home className="w-5 h-5" />
+                    <span>Rent Properties</span>
+                  </Link>
                 </div>
               </div>
             </div>

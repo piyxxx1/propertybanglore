@@ -7,7 +7,7 @@ const Footer = () => {
     { name: 'Home', path: '/' },
     { name: 'Properties', path: '/properties' },
     { name: 'About Us', path: '/about' },
-    { name: 'Post Property', path: '/post-property' }
+    { name: 'Post Property Free', path: '/post-property' }
   ];
 
   const propertyTypes = [
@@ -19,14 +19,6 @@ const Footer = () => {
     'Luxury Properties'
   ];
 
-  const locations = [
-    'Whitefield',
-    'Electronic City',
-    'Sarjapur',
-    'HSR Layout',
-    'Koramangala',
-    'Indiranagar'
-  ];
 
   return (
     <footer className="bg-gray-900 text-white">
@@ -55,7 +47,7 @@ const Footer = () => {
               <a href="https://instagram.com/nimmametro" target="_blank" rel="noopener noreferrer" className="bg-pink-600 hover:bg-pink-700 p-2 rounded-full transition-colors">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="https://linkedin.com/company/nimmametro" target="_blank" rel="noopener noreferrer" className="bg-blue-800 hover:bg-blue-900 p-2 rounded-full transition-colors">
+              <a href="https://linkedin.com/company/nimmametro" target="_blank" rel="noopener noreferrer" className="bg-blue-700 hover:bg-blue-800 p-2 rounded-full transition-colors">
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
@@ -100,10 +92,11 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-6">Contact Info</h4>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
+                <MapPin className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
                 <div>
-                  <p className="text-gray-300">123 MG Road</p>
-                  <p className="text-gray-300">Bangalore, Karnataka 560001</p>
+                  <p className="text-gray-300">212/A, 3rd Floor, 1st Main Rd</p>
+                  <p className="text-gray-300">Domlur, Stage 2, Domluru</p>
+                  <p className="text-gray-300">Bengaluru, Karnataka 560071</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3">
@@ -121,44 +114,20 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className="mt-6">
-              <h5 className="font-semibold mb-3">Popular Locations</h5>
-              <div className="flex flex-wrap gap-2">
-                {locations.map((location, index) => (
-                  <span
-                    key={index}
-                    className="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm hover:bg-gray-700 cursor-pointer transition-colors"
-                  >
-                    {location}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
 
         <div className="border-t border-gray-800 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
+          <div className="text-center">
             <p className="text-gray-400 text-sm">
               © 2024 NIMMAMETRO. All rights reserved.
             </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="/privacy-policy" className="text-gray-400 hover:text-white text-sm transition-colors">
-                Privacy Policy
-              </a>
-              <a href="/terms-of-service" className="text-gray-400 hover:text-white text-sm transition-colors">
-                Terms of Service
-              </a>
-              <a href="/cookie-policy" className="text-gray-400 hover:text-white text-sm transition-colors">
-                Cookie Policy
-              </a>
-            </div>
           </div>
           
           {/* Watermark */}
           <div className="text-center mt-6 pt-4 border-t border-gray-800">
             <p className="text-gray-500 text-xs">
-              Made with ❤️ by <a href="https://www.qikkspace.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 font-medium hover:text-blue-300 transition-colors">Qikk Space</a>
+              Made with ❤️ by <a href="https://www.qikkspace.com" target="_blank" rel="noopener noreferrer" className="text-purple-400 font-medium hover:text-blue-300 transition-colors">Qikk Space</a>
             </p>
           </div>
         </div>

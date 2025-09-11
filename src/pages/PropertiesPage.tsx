@@ -316,7 +316,7 @@ const PropertiesPage = () => {
       <Header />
       <main>
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20">
+        <section className="bg-gradient-to-r from-purple-900 to-purple-700 text-white py-20">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-5xl font-bold mb-6">
               {currentType === 'rent' ? 'Find Your Perfect Rental Property' : 'Find Your Dream Property'}
@@ -345,7 +345,7 @@ const PropertiesPage = () => {
               </p>
             </div>
 
-            <PropertyFilters onFilterChange={handleFilterChange} />
+            <PropertyFilters onFilterChange={handleFilterChange} currentType={currentType} />
 
             <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {displayProperties.map((property) => (
@@ -354,7 +354,7 @@ const PropertiesPage = () => {
             </div>
 
             <div className="text-center mt-12">
-              <button className="bg-blue-900 hover:bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+              <button className="bg-purple-900 hover:bg-purple-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
                 Load More {currentType === 'rent' ? 'Rental' : ''} Properties
               </button>
             </div>
@@ -374,10 +374,10 @@ const PropertiesPage = () => {
               }
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-blue-900 hover:bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+              <button className="bg-purple-900 hover:bg-purple-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
                 Contact Our Experts
               </button>
-              <button className="border border-blue-900 text-blue-900 hover:bg-blue-900 hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+              <button className="border border-purple-900 text-purple-900 hover:bg-purple-900 hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors">
                 {currentType === 'rent' ? 'Post Your Rental Requirement' : 'Post Your Requirement'}
               </button>
             </div>

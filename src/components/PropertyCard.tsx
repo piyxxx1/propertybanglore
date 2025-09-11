@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Bed, Bath, Square, Heart, Phone, Eye, MessageCircle } from 'lucide-react';
+import { MapPin, Bed, Bath, Square, Heart, Phone, Eye, MessageCircle, Share2 } from 'lucide-react';
 
 interface Property {
   id: number;
@@ -53,6 +53,60 @@ Please provide more details about this property.`;
     window.open('tel:+918951009430', '_self');
   };
 
+  const handleShareClick = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    const shareData = {
+      title: property.title,
+      text: `Check out this ${property.propertyType === 'rent' ? 'rental' : 'sale'} property: ${property.title} in ${property.location} for ${property.price}`,
+      url: window.location.origin + `/property/${property.id}`
+    };
+
+    // Check if the Web Share API is supported
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        console.log('Error sharing:', err);
+        // Fallback to copy to clipboard
+        copyToClipboard();
+      }
+    } else {
+      // Fallback to copy to clipboard
+      copyToClipboard();
+    }
+  };
+
+  const copyToClipboard = async () => {
+    const shareText = `Check out this ${property.propertyType === 'rent' ? 'rental' : 'sale'} property:
+    
+🏠 ${property.title}
+📍 Location: ${property.location}
+💰 Price: ${property.price}
+🏠 Type: ${property.type}
+🛏️ Bedrooms: ${property.bedrooms}
+🚿 Bathrooms: ${property.bathrooms}
+📐 Area: ${property.area}
+
+View more details: ${window.location.origin}/property/${property.id}`;
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      alert('Property details copied to clipboard!');
+    } catch (err) {
+      console.log('Error copying to clipboard:', err);
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea');
+      textArea.value = shareText;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      alert('Property details copied to clipboard!');
+    }
+  };
+
   return (
     <div className="block">
       <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 group cursor-pointer">
@@ -62,11 +116,6 @@ Please provide more details about this property.`;
           alt={property.title}
           className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute top-4 left-4">
-          <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-            {property.status === 'approved' ? 'Verified' : 'Pending'}
-          </span>
-        </div>
         {property.featured && (
           <div className="absolute top-4 right-4">
             <span className="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
@@ -113,12 +162,19 @@ Please provide more details about this property.`;
 
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-2xl font-bold text-blue-900">{property.price}</span>
+            <span className="text-2xl font-bold text-black">{property.price}</span>
           </div>
           <div className="flex space-x-2">
-            <Link to={`/property/${property.id}`} className="bg-blue-100 hover:bg-blue-200 text-blue-900 p-2 rounded-lg transition-colors" title="View Details">
+            <Link to={`/property/${property.id}`} className="bg-purple-100 hover:bg-purple-200 text-purple-900 p-2 rounded-lg transition-colors" title="View Details">
               <Eye className="w-4 h-4" />
             </Link>
+            <button 
+              onClick={handleShareClick}
+              className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-lg transition-colors"
+              title="Share Property"
+            >
+              <Share2 className="w-4 h-4" />
+            </button>
             <button 
               onClick={handleWhatsAppClick}
               className="bg-green-500 hover:bg-green-600 text-white p-2 rounded-lg transition-colors"
