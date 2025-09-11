@@ -203,7 +203,7 @@ const PropertyListing = () => {
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
             >
-              Properties for Sale
+              Buy
             </button>
             <button
               onClick={() => setCurrentType('rent')}
@@ -213,7 +213,7 @@ const PropertyListing = () => {
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
             >
-              Properties for Rent
+              Rent
             </button>
           </div>
         </div>

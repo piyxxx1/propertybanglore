@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, MapPin, Home, IndianRupee, Filter, Bed, Bath, Car, Square } from 'lucide-react';
+import { MapPin, Home, IndianRupee, Filter, Bed } from 'lucide-react';
 import packageData from '../../package.json';
 
 interface FilterProps {
@@ -11,13 +11,10 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
   const [filters, setFilters] = useState({
     location: '',
     propertyType: '',
+    subType: '',
     priceRange: '',
-    searchTerm: '',
     bedrooms: '',
-    bathrooms: '',
-    furnishing: '',
-    areaRange: '',
-    parking: ''
+    furnishing: ''
   });
   const [locationSearchTerm, setLocationSearchTerm] = useState('');
   const [showLocationDropdown, setShowLocationDropdown] = useState(false);
@@ -31,18 +28,20 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
   const locations = ['All Locations', ...packageData.locations];
 
   const propertyTypes = [
-    'All Types',
+    'Type',
+    'Residential',
+    'Commercial'
+  ];
+
+  const residentialSubTypes = [
+    'Sub Type',
     'Apartment/Flat',
     'Independent House/Villa',
     'Builder Floor',
     'Penthouse',
     'Studio Apartment',
     'Service Apartment',
-    'Office Space',
-    'Shop/Showroom',
-    'Warehouse/Godown',
     'Residential Plot',
-    'Commercial Plot',
     'Boys PG',
     'Girls PG',
     'Co-ed PG',
@@ -50,6 +49,26 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
     'Working Professional PG',
     'Student PG'
   ];
+
+  const commercialSubTypes = [
+    'Sub Type',
+    'Office Space',
+    'Shop/Showroom',
+    'Warehouse/Godown',
+    'Commercial Plot',
+    'Retail Space',
+    'Industrial Space'
+  ];
+
+  // Function to get sub-types based on property type
+  const getSubTypes = () => {
+    if (filters.propertyType === 'Residential') {
+      return residentialSubTypes;
+    } else if (filters.propertyType === 'Commercial') {
+      return commercialSubTypes;
+    }
+    return ['Sub Type'];
+  };
 
   const bedroomOptions = [
     'Any Bedrooms',
@@ -60,13 +79,6 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
     '5+ BHK'
   ];
 
-  const bathroomOptions = [
-    'Any Bathrooms',
-    '1 Bathroom',
-    '2 Bathrooms',
-    '3 Bathrooms',
-    '4+ Bathrooms'
-  ];
 
   const furnishingOptions = [
     'Any Furnishing',
@@ -75,23 +87,6 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
     'Unfurnished'
   ];
 
-  const areaRanges = [
-    'Any Area',
-    'Under 500 sqft',
-    '500 - 1000 sqft',
-    '1000 - 1500 sqft',
-    '1500 - 2000 sqft',
-    '2000 - 3000 sqft',
-    'Above 3000 sqft'
-  ];
-
-  const parkingOptions = [
-    'Any Parking',
-    'No Parking',
-    '1 Parking',
-    '2 Parking',
-    '3+ Parking'
-  ];
 
 
   const buyPriceRanges = [
@@ -123,6 +118,16 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
 
   const handleFilterChange = (key: string, value: string) => {
     const newFilters = { ...filters, [key]: value };
+    
+    // Reset sub-type and bedrooms when property type changes
+    if (key === 'propertyType') {
+      newFilters.subType = '';
+      // Reset bedrooms when switching to Commercial
+      if (value === 'Commercial') {
+        newFilters.bedrooms = '';
+      }
+    }
+    
     setFilters(newFilters);
     onFilterChange(newFilters);
   };
@@ -171,17 +176,6 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
       </div>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
-        {/* Search Input */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-          <input
-            type="text"
-            placeholder="Search properties..."
-            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm md:text-base"
-            value={filters.searchTerm}
-            onChange={(e) => handleFilterChange('searchTerm', e.target.value)}
-          />
-        </div>
 
         {/* Location Filter */}
         <div className="relative">
@@ -220,7 +214,7 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
                     className="w-full px-4 py-3 text-left hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
                     onClick={() => handleLocationSelect(location)}
                   >
-                    {location}
+                {location}
                   </button>
                 ))
               ) : (
@@ -246,6 +240,23 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
           </select>
         </div>
 
+        {/* Sub Type Filter */}
+        <div className="relative">
+          <Home className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <select
+            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
+            value={filters.subType}
+            onChange={(e) => handleFilterChange('subType', e.target.value)}
+            disabled={!filters.propertyType || filters.propertyType === 'Type'}
+          >
+            {getSubTypes().map((subType) => (
+              <option key={subType} value={subType}>
+                {subType}
+              </option>
+            ))}
+          </select>
+        </div>
+
         {/* Price Range Filter */}
         <div className="relative">
           <IndianRupee className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
@@ -262,37 +273,41 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
           </select>
         </div>
 
-        {/* Bedrooms Filter */}
-        <div className="relative">
-          <Bed className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-          <select
-            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
-            value={filters.bedrooms}
-            onChange={(e) => handleFilterChange('bedrooms', e.target.value)}
-          >
-            {bedroomOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
+        {/* Bedrooms Filter - Hidden for Commercial */}
+        {filters.propertyType !== 'Commercial' && (
+          <div className="relative">
+            <Bed className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <select
+              className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
+              value={filters.bedrooms}
+              onChange={(e) => handleFilterChange('bedrooms', e.target.value)}
+            >
+              {bedroomOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
-        {/* Bathrooms Filter */}
-        <div className="relative">
-          <Bath className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-          <select
-            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
-            value={filters.bathrooms}
-            onChange={(e) => handleFilterChange('bathrooms', e.target.value)}
-          >
-            {bathroomOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
+        {/* Bathrooms Filter - Hidden for all property types */}
+        {false && (
+          <div className="relative">
+            <Bath className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <select
+              className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
+              value={filters.bathrooms}
+              onChange={(e) => handleFilterChange('bathrooms', e.target.value)}
+            >
+              {bathroomOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         {/* Furnishing Filter */}
         <div className="relative">
@@ -310,42 +325,11 @@ const PropertyFilters: React.FC<FilterProps> = ({ onFilterChange, currentType = 
           </select>
         </div>
 
-        {/* Area Range Filter */}
-        <div className="relative">
-          <Square className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-          <select
-            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
-            value={filters.areaRange}
-            onChange={(e) => handleFilterChange('areaRange', e.target.value)}
-          >
-            {areaRanges.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Parking Filter */}
-        <div className="relative">
-          <Car className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-          <select
-            className="w-full pl-10 pr-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent appearance-none bg-white text-sm md:text-base"
-            value={filters.parking}
-            onChange={(e) => handleFilterChange('parking', e.target.value)}
-          >
-            {parkingOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
 
 
         {/* Search Button */}
         <button className="bg-purple-900 hover:bg-purple-800 text-white px-4 md:px-6 py-2.5 md:py-3 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 col-span-full sm:col-span-2 lg:col-span-1 text-sm md:text-base">
-          <Search className="w-4 h-4" />
+          <Filter className="w-4 h-4" />
           <span>Search</span>
         </button>
       </div>
