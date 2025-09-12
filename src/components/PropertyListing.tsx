@@ -189,21 +189,21 @@ const PropertyListing = () => {
           
           {/* Type Toggle Slider */}
           <div className="flex justify-center mb-16 md:mb-8 px-4">
-            <div className="relative bg-gray-100 rounded-xl p-1 shadow-inner w-48">
+            <div className="relative bg-gray-100 rounded-xl p-1 shadow-inner w-56 md:w-72 lg:w-80">
               <div 
-                className={`absolute top-1 h-10 rounded-lg shadow-md transition-all duration-500 ease-out ${
+                className={`absolute top-1 h-12 md:h-14 rounded-lg shadow-md transition-all duration-500 ease-out ${
                   currentType === 'buy' ? 'bg-purple-900' : 'bg-white'
                 }`}
                 style={{
-                  width: 'calc(50% - 4px)',
-                  left: '4px',
-                  transform: currentType === 'buy' ? 'translateX(0)' : 'translateX(calc(100% + 4px))'
+                  width: 'calc(50% - 2px)',
+                  left: '2px',
+                  transform: currentType === 'buy' ? 'translateX(0)' : 'translateX(calc(100% + 2px))'
                 }}
               ></div>
               <div className="relative flex w-full">
                 <button
                   onClick={() => setCurrentType('buy')}
-                  className={`flex-1 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 z-10 ${
+                  className={`flex-1 py-4 md:py-5 rounded-lg font-semibold text-base md:text-lg transition-all duration-300 z-10 ${
                     currentType === 'buy'
                       ? 'text-white'
                       : 'text-gray-500 hover:text-gray-700'
@@ -213,7 +213,7 @@ const PropertyListing = () => {
                 </button>
                 <button
                   onClick={() => setCurrentType('rent')}
-                  className={`flex-1 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 z-10 ${
+                  className={`flex-1 py-4 md:py-5 rounded-lg font-semibold text-base md:text-lg transition-all duration-300 z-10 ${
                     currentType === 'rent'
                       ? 'text-purple-900'
                       : 'text-gray-500 hover:text-gray-700'

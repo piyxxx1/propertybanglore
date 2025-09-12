@@ -40,7 +40,7 @@ ${property.propertyType === 'rent' ? '🏠 Property Type: For Rent' : '🏠 Prop
 Please provide more details about this property.`;
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.link/82xu5w?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.link/i2ezpj?text=${encodedMessage}`;
     
     window.open(whatsappUrl, '_blank');
   };

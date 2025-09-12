@@ -68,7 +68,7 @@ const PropertyDetailsPage = () => {
     ],
     owner: {
       name: 'Rajesh Kumar',
-      phone: '+91 98765 43210',
+      phone: '+91 89510 09430',
       email: 'rajesh.kumar@email.com',
       type: 'Owner'
     },
@@ -106,7 +106,7 @@ const PropertyDetailsPage = () => {
   const handleWhatsAppClick = (e: React.MouseEvent) => {
     e.preventDefault();
     const message = `Hi, I'm interested in this property: ${property.title} - ${property.location} for ${property.price}`;
-    const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.link/i2ezpj?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
