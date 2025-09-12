@@ -316,12 +316,12 @@ const PropertiesPage = () => {
       <Header />
       <main>
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-purple-900 to-purple-700 text-white py-20">
+        <section className="bg-gradient-to-r from-purple-900 to-purple-700 text-white py-8 sm:py-12 md:py-16 lg:py-20">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-5xl font-bold mb-6">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 md:mb-6">
               {currentType === 'rent' ? 'Find Your Perfect Rental Property' : 'Find Your Dream Property'}
             </h1>
-            <p className="text-xl max-w-3xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl max-w-3xl mx-auto">
               {currentType === 'rent' 
                 ? 'Discover premium rental properties in Bangalore\'s most sought-after locations. From furnished apartments to commercial spaces, find your ideal rental home.'
                 : 'Discover premium properties in Bangalore\'s most sought-after locations. From luxury apartments to commercial spaces, we have everything you need.'

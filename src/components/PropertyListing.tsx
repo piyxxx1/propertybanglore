@@ -188,7 +188,7 @@ const PropertyListing = () => {
         <div className="text-center mb-6 md:mb-8">
           
           {/* Type Toggle Slider */}
-          <div className="flex justify-center mb-16 md:mb-8 px-4">
+          <div className="flex justify-center mb-2 md:mb-6 px-4">
             <div className="relative bg-gray-100 rounded-xl p-1 shadow-inner w-56 md:w-72 lg:w-80">
               <div 
                 className={`absolute top-1 h-12 md:h-14 rounded-lg shadow-md transition-all duration-500 ease-out ${
