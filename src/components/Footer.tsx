@@ -113,14 +113,7 @@ const Footer = () => {
         <div className="border-t border-gray-800 mt-12 pt-8">
           <div className="text-center">
             <p className="text-gray-400 text-sm">
-              © 2024 NIMMAMETRO. All rights reserved.
-            </p>
-          </div>
-          
-          {/* Watermark */}
-          <div className="text-center mt-6 pt-4 border-t border-gray-800">
-            <p className="text-gray-500 text-xs">
-              Made with ❤️ by <a href="https://www.qikkspace.com" target="_blank" rel="noopener noreferrer" className="text-purple-400 font-medium hover:text-blue-300 transition-colors">Qikk Space</a>
+              © 2025 NIMMAMETRO. All rights reserved.
             </p>
           </div>
         </div>
