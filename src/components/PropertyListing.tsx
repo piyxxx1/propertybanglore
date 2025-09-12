@@ -191,7 +191,9 @@ const PropertyListing = () => {
           <div className="flex justify-center mb-16 md:mb-8 px-4">
             <div className="relative bg-gray-100 rounded-xl p-1 shadow-inner w-48">
               <div 
-                className="absolute top-1 h-10 bg-white rounded-lg shadow-md transition-all duration-500 ease-out"
+                className={`absolute top-1 h-10 rounded-lg shadow-md transition-all duration-500 ease-out ${
+                  currentType === 'buy' ? 'bg-purple-900' : 'bg-white'
+                }`}
                 style={{
                   width: 'calc(50% - 4px)',
                   left: '4px',
@@ -203,7 +205,7 @@ const PropertyListing = () => {
                   onClick={() => setCurrentType('buy')}
                   className={`flex-1 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 z-10 ${
                     currentType === 'buy'
-                      ? 'text-purple-900'
+                      ? 'text-white'
                       : 'text-gray-500 hover:text-gray-700'
                   }`}
                 >

@@ -26,13 +26,6 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <div className="flex items-center mb-6">
-              <img 
-                src="/logo.jpeg" 
-                alt="NIMMAMETRO Logo" 
-                className="h-12 w-auto"
-              />
-            </div>
             <p className="text-gray-300 mb-6 leading-relaxed">
               Your trusted partner in finding the perfect property in Bangalore. 
               We specialize in premium residential and commercial properties.
