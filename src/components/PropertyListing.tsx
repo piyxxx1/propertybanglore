@@ -186,35 +186,41 @@ const PropertyListing = () => {
     <section id="properties" className="py-6 md:py-8 bg-gray-50">
       <div className="w-full px-4">
         <div className="text-center mb-6 md:mb-8">
-          <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-3 md:mb-4">
-            Featured Properties
-          </h2>
-          <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto mb-6 md:mb-8 px-4">
-            Discover premium properties in Bangalore's most sought-after locations
-          </p>
           
-          {/* Type Toggle Buttons */}
-          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-16 md:mb-8 px-4">
-            <button
-              onClick={() => setCurrentType('buy')}
-              className={`px-4 md:px-6 py-2.5 md:py-3 rounded-lg font-semibold transition-colors text-sm md:text-base ${
-                currentType === 'buy'
-                  ? 'bg-purple-900 text-white'
-                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
-            >
-              Buy
-            </button>
-            <button
-              onClick={() => setCurrentType('rent')}
-              className={`px-4 md:px-6 py-2.5 md:py-3 rounded-lg font-semibold transition-colors text-sm md:text-base ${
-                currentType === 'rent'
-                  ? 'bg-purple-900 text-white'
-                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
-            >
-              Rent
-            </button>
+          {/* Type Toggle Slider */}
+          <div className="flex justify-center mb-16 md:mb-8 px-4">
+            <div className="relative bg-gray-100 rounded-xl p-1 shadow-inner w-48">
+              <div 
+                className="absolute top-1 h-10 bg-white rounded-lg shadow-md transition-all duration-500 ease-out"
+                style={{
+                  width: 'calc(50% - 4px)',
+                  left: '4px',
+                  transform: currentType === 'buy' ? 'translateX(0)' : 'translateX(calc(100% + 4px))'
+                }}
+              ></div>
+              <div className="relative flex w-full">
+                <button
+                  onClick={() => setCurrentType('buy')}
+                  className={`flex-1 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 z-10 ${
+                    currentType === 'buy'
+                      ? 'text-purple-900'
+                      : 'text-gray-500 hover:text-gray-700'
+                  }`}
+                >
+                  Buy
+                </button>
+                <button
+                  onClick={() => setCurrentType('rent')}
+                  className={`flex-1 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 z-10 ${
+                    currentType === 'rent'
+                      ? 'text-purple-900'
+                      : 'text-gray-500 hover:text-gray-700'
+                  }`}
+                >
+                  Rent
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 

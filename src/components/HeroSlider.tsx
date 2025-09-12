@@ -1,6 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { MapPin, Building } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 const HeroSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -70,15 +68,6 @@ const HeroSlider = () => {
       ))}
 
 
-      {/* Rent Button */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2">
-        <Link
-          to="/properties?type=rent"
-          className="bg-purple-900 text-white px-6 py-3 rounded-lg hover:bg-purple-800 transition-colors font-medium text-sm md:text-base shadow-lg"
-        >
-          Rent Properties
-        </Link>
-      </div>
     </div>
   );
 };

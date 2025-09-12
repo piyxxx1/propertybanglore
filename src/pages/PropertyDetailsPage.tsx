@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -40,7 +40,6 @@ const PropertyDetailsPage = () => {
     bathrooms: 2,
     balconies: 2,
     area: '1450 sq ft',
-    carpetArea: '1200 sq ft',
     type: 'Apartment',
     propertyType: 'buy',
     status: 'approved',
@@ -48,7 +47,6 @@ const PropertyDetailsPage = () => {
     age: '2 years',
     floor: '5th floor',
     totalFloors: '12 floors',
-    facing: 'East',
     furnishing: 'Semi Furnished',
     parking: 2,
     securityDeposit: '₹50,000',
@@ -74,7 +72,6 @@ const PropertyDetailsPage = () => {
       email: 'rajesh.kumar@email.com',
       type: 'Owner'
     },
-    postedDate: '2024-01-15',
     views: 1250,
     likes: 89
   };
@@ -117,6 +114,15 @@ const PropertyDetailsPage = () => {
     e.preventDefault();
     window.location.href = `tel:${property.owner.phone}`;
   };
+
+  // Auto-slide functionality
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % property.images.length);
+    }, 3000); // Change image every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [property.images.length]);
 
   return (
     <div className="min-h-screen">
@@ -275,27 +281,31 @@ const PropertyDetailsPage = () => {
                         <span className="font-semibold">{property.floor} of {property.totalFloors}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Facing:</span>
-                        <span className="font-semibold">{property.facing}</span>
-                      </div>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex justify-between">
                         <span className="text-gray-600">Furnishing:</span>
                         <span className="font-semibold">{property.furnishing}</span>
                       </div>
+                    </div>
+                    <div className="space-y-4">
                       <div className="flex justify-between">
                         <span className="text-gray-600">Balconies:</span>
                         <span className="font-semibold">{property.balconies}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Carpet Area:</span>
-                        <span className="font-semibold">{property.carpetArea}</span>
+                        <span className="text-gray-600">Parking:</span>
+                        <span className="font-semibold">{property.parking} spaces</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Posted:</span>
-                        <span className="font-semibold">{new Date(property.postedDate).toLocaleDateString()}</span>
-                      </div>
+                      {property.securityDeposit && (
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Security Deposit:</span>
+                          <span className="font-semibold">{property.securityDeposit}</span>
+                        </div>
+                      )}
+                      {property.maintenance && (
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Maintenance:</span>
+                          <span className="font-semibold">{property.maintenance}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

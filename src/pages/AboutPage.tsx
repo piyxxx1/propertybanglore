@@ -183,12 +183,12 @@ const AboutPage = () => {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-4xl font-bold mb-4">🏘️ Nimmametro.com</h2>
             <p className="text-2xl font-semibold mb-4">"One City. Many Pin Codes. One Trusted PropStore in Each."</p>
-            <div className="flex justify-center space-x-8 mt-8">
-              <div className="flex items-center space-x-2">
+            <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8 mt-8">
+              <div className="flex items-center space-x-2 whitespace-nowrap">
                 <Phone className="w-6 h-6" />
                 <span>+91 89510 09430</span>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 whitespace-nowrap">
                 <Mail className="w-6 h-6" />
                 <span>info@nimmametro.com</span>
               </div>

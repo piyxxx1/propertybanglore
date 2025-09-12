@@ -44,7 +44,6 @@ const PostPropertyPage = () => {
     balconies: '',
     parking: '',
     furnishing: '',
-    facing: '',
     floor: '',
     totalFloors: '',
     age: '',

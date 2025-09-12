@@ -168,13 +168,13 @@ View more details: ${window.location.origin}/property/${property.id}`;
             <span className="text-2xl font-bold text-black">{property.price}</span>
           </div>
           <div className="flex space-x-2">
-            <button 
-              onClick={(e) => e.preventDefault()}
-              className="bg-purple-100 hover:bg-purple-200 text-purple-900 p-2 rounded-lg transition-colors" 
-              title="View Details"
-            >
-              <Eye className="w-4 h-4" />
-            </button>
+             <Link 
+               to={`/property/${property.id}`}
+               className="bg-purple-100 hover:bg-purple-200 text-purple-900 p-2 rounded-lg transition-colors inline-block" 
+               title="View Details"
+             >
+               <Eye className="w-4 h-4" />
+             </Link>
             <button 
               onClick={handleShareClick}
               className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-lg transition-colors"
