@@ -331,13 +331,13 @@ const PropertiesPage = () => {
         </section>
 
         {/* Properties Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-6 sm:py-10 md:py-16 bg-gray-50">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-gray-800 mb-4">
+            <div className="text-center mb-6 sm:mb-10 md:mb-16">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2 sm:mb-3 md:mb-4">
                 {currentType === 'rent' ? 'Rental Properties' : 'Properties for Sale'}
               </h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
                 {currentType === 'rent' 
                   ? 'Browse through our extensive collection of verified rental properties'
                   : 'Browse through our extensive collection of verified properties for sale'
